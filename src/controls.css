@@ -1,0 +1,239 @@
+.environment {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.simulation {
+  display: grid;
+  grid-template-columns: 1fr 38px;
+  align-items: center;
+  gap: 4px;
+}
+.simulation button {
+  height: 42px;
+  border-radius: 15px;
+  font-size: 13px;
+}
+.simulation svg {
+  width: 18px;
+  height: 18px;
+}
+#cycle,
+#audio {
+  grid-column: 2;
+  border: 1px solid var(--line);
+}
+#cycle {
+  grid-row: 1;
+  color: var(--sea);
+}
+#cycle svg {
+  stroke-width: 3;
+}
+#audio {
+  grid-row: 2;
+}
+#world-menu,
+#rivers-menu {
+  grid-column: 1;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 10px;
+}
+#world-menu > svg:last-child,
+#rivers-menu svg:last-child {
+  margin-left: auto;
+  width: 14px;
+  transform: rotate(90deg);
+}
+#world-menu[aria-expanded='true'] > svg,
+#rivers-menu[aria-expanded='true'] svg:last-child {
+  transform: rotate(-90deg);
+}
+.simulation [aria-expanded='true'] {
+  background: #d6fcff1a;
+}
+.clock-copy {
+  display: grid;
+  justify-items: start;
+  gap: 1px;
+}
+#clock-detail {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+#hour-icon,
+#rivers-menu svg:first-child {
+  color: var(--sea);
+}
+.tray {
+  margin-top: 8px;
+  padding: 10px 5px 4px;
+  border-top: 1px solid var(--line);
+}
+.panel.placement {
+  position: absolute;
+  top: calc(var(--top) + var(--bar) + 10px);
+  right: var(--edge);
+  width: min(328px, 100vw - 116px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  padding: 6px 6px 6px 15px;
+}
+.tray header,
+.tray label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 550;
+}
+.tray header label {
+  flex: 1;
+  margin-right: 12px;
+}
+.tray header button {
+  width: 28px;
+  height: 28px;
+  color: var(--muted);
+}
+.tray label output {
+  color: var(--sea);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.tray .options {
+  display: flex;
+  gap: 4px;
+}
+.tray .options button {
+  flex: 1;
+  padding: 0 7px;
+  height: 34px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.tray .subhead {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 14px 0 8px;
+}
+.tray .check {
+  justify-content: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.tray .check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--sea);
+}
+.tray small {
+  display: block;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+#end-source {
+  padding: 9px 14px;
+  font-size: 13px;
+  background: var(--sea);
+  color: var(--ink);
+}
+.source-active .settings {
+  display: none;
+}
+
+@media (max-width: 415px) {
+  .simulation {
+    grid-template-columns: 1fr 34px;
+  }
+  #world-menu,
+  #rivers-menu {
+    padding: 0 6px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .tray {
+    padding-inline: 2px;
+  }
+  .tray .options button {
+    padding: 0 2px;
+    font-size: 11px;
+  }
+  .tray .options {
+    gap: 3px;
+  }
+  .tray header label {
+    margin-right: 4px;
+    font-size: 12px;
+  }
+  .tray label output {
+    font-size: 11px;
+  }
+}
+@media (max-height: 375px) {
+  .tray small {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+  .tray .check {
+    margin-top: 6px;
+  }
+  .tray .subhead {
+    margin-top: 6px;
+  }
+  .tray .options button {
+    height: 30px;
+  }
+}
+
+@media (min-height: 511px) and (max-height: 630px) {
+  #conditions:has(.tray:not([hidden])) .skies {
+    display: none;
+  }
+  #conditions:has(.tray:not([hidden])) .environment {
+    padding-top: 0;
+    margin-top: 0;
+    border: 0;
+  }
+}
+@media (max-height: 510px) {
+  /* In landscape show the selected panel as one page with its own close button. */
+  #conditions:has(.tray:not([hidden])) :is(.skies, .simulation) {
+    display: none;
+  }
+  #conditions:has(.tray:not([hidden])) :is(.environment, .tray) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+}
+
+@media (max-height: 360px) {
+  /* Leave the compass clear of a short landscape menu. */
+  #conditions:has(.tray:not([hidden])) {
+    padding-block: 6px;
+  }
+  .tray small {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .tray .subhead {
+    margin: 5px 0;
+  }
+  .tray .check {
+    margin-top: 4px;
+  }
+  .tray .options button {
+    height: 28px;
+  }
+}

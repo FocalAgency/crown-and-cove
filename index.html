@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102631" />
+    <link rel="preload" href="/src/terrain.wasm" as="fetch" crossorigin />
+    <link rel="preload" href="/src/island.glb" as="fetch" fetchpriority="low" crossorigin />
+    <link rel="preload" href="/src/cast.glb" as="fetch" fetchpriority="low" crossorigin />
+    <link rel="stylesheet" href="/src/entry.css" />
+    <meta
+      name="description"
+      content="Crown &amp; Cove is a 3D island builder set in Cornwall in 1860. Shape the land. Build a kingdom. Watch it come alive."
+    />
+    <title>Crown &amp; Cove · Cornwall, England · 1860</title>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/touch-icon.png" />
+  </head>
+  <body class="intro">
+    <main aria-label="Crown &amp; Cove island studio">
+      <section id="cover" aria-label="Welcome to Crown &amp; Cove">
+        <div id="atlas" aria-hidden="true"><canvas id="chart"></canvas></div>
+        <div class="welcome">
+          <div class="mast">
+            <span id="mark"
+              ><svg viewBox="0 0 48 44" aria-hidden="true" fill="currentColor">
+                <circle cx="34" cy="9" r="5" />
+                <path
+                  d="M2 29 17.5 4.5a2 2 0 0 1 3.4 0L29 18l2.4-3.7a2 2 0 0 1 3.3 0L46 31c-16 2-22-15-44-2ZM14 21.5c5-1 8-.4 11 .7l-6-10Z"
+                  fill-rule="evenodd"
+                />
+                <path d="M2 33c21-12 28 7 44 1-15 13-26-6-44 2Z" />
+                <path d="M8 39c10-6 17 .3 24 1.5-9 2-15-3.5-24-1.5Z" /></svg></span
+            >Cornwall, England · 1860
+          </div>
+          <h1>Crown <span>&amp;</span> Cove</h1>
+          <p class="tagline">Shape the land. Build a kingdom. <span>Watch it come alive.</span></p>
+          <div class="entry-action">
+            <div role="status" id="load">
+              <span id="loading-stage">Preparing the coast</span
+              ><progress max="5" value="0" aria-label="Loading"></progress>
+            </div>
+            <button id="retry" hidden>Try again</button>
+            <button id="start-game" disabled hidden>
+              <span>Start creating</span
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </button>
+            <small id="entry-hint" hidden>or press <kbd>Enter</kbd></small>
+          </div>
+        </div>
+      </section>
+      <canvas
+        inert
+        id="scene"
+        tabindex="0"
+        aria-label="Island editor. Drag to sculpt, right-drag to orbit, scroll to zoom. Press question mark for controls."
+      ></canvas>
+      <div inert id="ui"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

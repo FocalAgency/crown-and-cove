@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="156" viewBox="0 0 156 156">
+  <filter id="frost" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <path fill="#fff" filter="url(#frost)" opacity=".21" d="M0 0h156v156H0z"/>
+  <g fill="none" stroke="#c4fff5" stroke-width=".85" stroke-opacity=".32">
+    <path d="M-5 42C29 60 61 7 34-6M-6 36C23 53 49 12 28-6M-8 29C21 47 41 11 21-5M-5 21C12 37 34 13 13-6M-4 13C9 28 21 9 6-4"/>
+    <path d="M94 161c5-28-5-48 22-59 20-8 12-43 45-45M100 160c6-24-4-43 22-54 21-9 11-41 39-42M108 161c3-20-5-39 19-49 20-8 11-36 34-39M114 161c4-20-2-33 17-42 20-9 11-34 30-38M122 161c3-16-3-26 15-36 15-9 8-26 24-35"/>
+    <path d="M-8 88C27 89 23 58 56 52S71 3 105-9M-5 95C32 95 27 64 59 59S78 9 116-5M-8 103C36 102 34 70 63 65S85 14 126-5M-7 111C41 110 40 76 68 72S92 18 140-5"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+test-output/
+
+# Local QA workspaces, old builds and art backups
+cook/
+gan-harness/
+archive/
+*.zip
+*.blend[0-9]*
+.env
+.env.*
+!.env.example
+.gstack/

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Crown &amp; Cove</title>
+  <defs>
+    <radialGradient id="lagoon" cx=".32" cy=".15" r=".9">
+      <stop stop-color="#1b6675"/><stop offset=".75" stop-color="#092e47"/><stop offset="1" stop-color="#061b36"/>
+    </radialGradient>
+    <linearGradient id="gold" x2=".15" y2="1">
+      <stop stop-color="#fffacc"/><stop offset=".6" stop-color="#ffdb80"/><stop offset="1" stop-color="#efa848"/>
+    </linearGradient>
+    <linearGradient id="sea" x2=".2" y2="1">
+      <stop stop-color="#bcfff2"/><stop offset=".4" stop-color="#52e5c9"/><stop offset="1" stop-color="#0aa9c8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#lagoon)" stroke="#81e4dc" stroke-width="2"/>
+  <path fill="url(#gold)" d="M11 18q-.5-2 1.5-.7l11 7.2L31 10q1-2 2 0l7.5 14.5 11-7.2q2-1.3 1.5.7l-5 17c-10 4-19-4.5-32 0z"/>
+  <path fill="#fff4b6" d="M32 10v19l-8.5-4.5zM12 18l11.5 6.5-7 9z"/>
+  <path fill="#186575" d="m32 21 3.6 5-3.6 5-3.6-5z"/>
+  <path fill="url(#sea)" d="M7 43c17-15 34 8 50-7C45 61 25 34 7 46zm7 6c13-7 21 7 36 0-8 12-22 1-32 4z"/>
+</svg>

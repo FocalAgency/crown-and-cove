@@ -1,0 +1,32 @@
+{
+  "name": "crown-and-cove",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "engine": "sh engine/build.sh",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:living": "node tests/living.mjs",
+    "test:coast": "node tests/coast.mjs",
+    "test:saves": "node tests/saves.mjs",
+    "test:editor": "node tests/editor.mjs",
+    "models": "sh art/build.sh",
+    "cast": "sh art/cast.sh"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "axe-core": "^4.14.1",
+    "playwright": "1.61",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.2",
+    "typescript": "5.9",
+    "vite": "^7.3.8"
+  }
+}
